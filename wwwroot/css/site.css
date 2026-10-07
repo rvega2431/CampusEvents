@@ -1,31 +1,91 @@
-html {
-  font-size: 14px;
+/* Search and category filters */
+.event-filter-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background-color: #f5f7fa;
+  border: 1px solid #d5dbe3;
+  border-radius: 6px;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1 1 220px;
+  min-width: 0;
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+.form-field label {
+  font-weight: 600;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+.field-control {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem;
+  font: inherit;
+  color: #202020;
+  background-color: white;
+  border: 1px solid #737373;
+  border-radius: 4px;
 }
 
-body {
-  margin-bottom: 60px;
+.filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.button-primary {
+  padding: 0.6rem 1rem;
+  font: inherit;
+  color: white;
+  background-color: #174ea6;
+  border: 1px solid #174ea6;
+  border-radius: 4px;
+  cursor: pointer;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.button-primary:hover {
+  background-color: #103b80;
+}
+
+.field-control:focus-visible,
+.button-primary:focus-visible,
+a:focus-visible {
+  outline: 3px solid #174ea6;
+  outline-offset: 3px;
+}
+
+/* Event results */
+section article {
+  padding: 1rem 0;
+  border-bottom: 1px solid #d5dbe3;
+}
+
+/* Page navigation */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.pagination a {
+  padding: 0.5rem 0.8rem;
+  color: #174ea6;
+  border: 1px solid #174ea6;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.pagination a:hover {
+  color: white;
+  background-color: #174ea6;
 }
