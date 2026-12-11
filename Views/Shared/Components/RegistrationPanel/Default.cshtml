@@ -1,0 +1,52 @@
+@model CampusEvents.ViewComponents.RegistrationPanelViewComponent.RegistrationPanelModel
+
+<section aria-label="Event registration">
+    <h2>Registration</h2>
+
+    @if (TempData["StatusMessage"] is string status)
+    {
+        <p role="status">@status</p>
+    }
+
+    @if (TempData["ErrorMessage"] is string error)
+    {
+        <p role="alert">@error</p>
+    }
+
+    <p>Registrations: @Model.RegistrationCount</p>
+    <p>Places available: @Model.PlacesAvailable</p>
+
+    @if (Model.AlreadyRegistered)
+    {
+        <p>You are registered for this event.</p>
+    }
+    else if (!Model.IsOpen)
+    {
+        <p>Registration is closed.</p>
+    }
+    else if (Model.PlacesAvailable == 0)
+    {
+        <p>No places are available.</p>
+    }
+    else if (Model.IsSignedIn)
+    {
+        <form asp-controller="Registrations" asp-action="Register"
+              asp-route-id="@Model.EventId" method="post" asp-antiforgery="true">
+            <button type="submit" class="button-primary">Register</button>
+        </form>
+    }
+    else
+    {
+        <a asp-controller="Account" asp-action="Login"
+           asp-route-returnUrl="@Url.Action("Details", "Events", new { id = Model.EventId })">
+            Log in to register
+        </a>
+    }
+
+    @if (Model.IsSignedIn)
+    {
+        <p>
+            <a asp-controller="Registrations" asp-action="Mine">My Registrations</a>
+        </p>
+    }
+</section>

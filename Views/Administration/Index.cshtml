@@ -1,0 +1,95 @@
+@model CampusEvents.Controllers.AdministrationController.AdministrationPage
+
+@{
+    ViewData["Title"] = "Administration";
+}
+
+<h1>Administration</h1>
+
+<p>
+    <a class="button-primary" asp-controller="AdminEvents" asp-action="Index">
+        Administrator Events
+    </a>
+</p>
+
+@if (TempData["StatusMessage"] is string status)
+{
+    <p role="status">@status</p>
+}
+
+@if (TempData["ErrorMessage"] is string error)
+{
+    <p role="alert">@error</p>
+}
+
+<h2>Organizer Access</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">Organizer</th>
+            <th scope="col">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model.Users)
+        {
+            <tr>
+                <th scope="row">@user.DisplayName</th>
+                <td>@user.Email</td>
+                <td>@(user.IsOrganizer ? "Yes" : "No")</td>
+                <td>
+                    <form asp-controller="Administration" asp-action="SetOrganizer"
+                          method="post" asp-antiforgery="true">
+                        <input type="hidden" name="id" value="@user.Id" />
+                        <input type="hidden" name="grant"
+                               value="@(user.IsOrganizer ? "false" : "true")" />
+                        <button type="submit">
+                            @(user.IsOrganizer ? "Remove Organizer" : "Grant Organizer")
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h2>Categories</h2>
+
+<form asp-controller="Administration" asp-action="SaveCategory"
+      method="post" asp-antiforgery="true">
+    <label for="new-category">New category</label>
+    <input id="new-category" name="name" maxlength="100" required />
+    <button type="submit">Create Category</button>
+</form>
+
+<ul>
+    @foreach (var category in Model.Categories)
+    {
+        <li>
+            <form asp-controller="Administration" asp-action="SaveCategory"
+                  method="post" asp-antiforgery="true">
+                <input type="hidden" name="id" value="@category.Id" />
+                <label for="category-@category.Id">Category name</label>
+                <input id="category-@category.Id" name="name"
+                       value="@category.Name" maxlength="100" required />
+                <button type="submit">Save Name</button>
+            </form>
+
+            @if (category.InUse)
+            {
+                <span>In use by events</span>
+            }
+            else
+            {
+                <form asp-controller="Administration" asp-action="DeleteCategory"
+                      method="post" asp-antiforgery="true">
+                    <input type="hidden" name="id" value="@category.Id" />
+                    <button type="submit">Delete Category</button>
+                </form>
+            }
+        </li>
+    }
+</ul>

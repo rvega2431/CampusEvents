@@ -1,0 +1,75 @@
+@using CampusEvents.Models
+@model CampusEvents.Controllers.AdminEventsController.EventsPage
+
+@{
+    ViewData["Title"] = "Administrator Events";
+    var now = DateTime.Now;
+}
+
+<h1>Administrator Events</h1>
+
+@if (TempData["StatusMessage"] is string status)
+{
+    <p role="status">@status</p>
+}
+
+@if (TempData["ErrorMessage"] is string error)
+{
+    <p role="alert">@error</p>
+}
+
+@if (Model.Events.Count == 0)
+{
+    <p>No events found.</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Event</th>
+                <th scope="col">Organizer</th>
+                <th scope="col">Category</th>
+                <th scope="col">Status</th>
+                <th scope="col">Starts</th>
+                <th scope="col">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Events)
+            {
+                <tr>
+                    <th scope="row">@item.Title</th>
+                    <td>@item.Organizer</td>
+                    <td>@item.Category</td>
+                    <td>@item.Status</td>
+                    <td>@item.StartsAt.ToString("g")</td>
+                    <td>
+                        @if (item.Status == EventStatus.Published && item.StartsAt > now)
+                        {
+                            <form asp-controller="AdminEvents" asp-action="Cancel"
+                                  asp-route-id="@item.Id" asp-route-page="@Model.Page"
+                                  method="post" asp-antiforgery="true">
+                                <button type="submit">Cancel Event</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <nav aria-label="Event pages">
+        @if (Model.Page > 1)
+        {
+            <a asp-action="Index" asp-route-page="@(Model.Page - 1)">Previous</a>
+        }
+
+        <span>Page @Model.Page of @Model.TotalPages</span>
+
+        @if (Model.Page < Model.TotalPages)
+        {
+            <a asp-action="Index" asp-route-page="@(Model.Page + 1)">Next</a>
+        }
+    </nav>
+}

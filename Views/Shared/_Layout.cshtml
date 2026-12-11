@@ -1,98 +1,82 @@
-﻿<!DOCTYPE html>
+﻿@using CampusEvents.Security
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - CampusEvents</title>
-
-    <script type="importmap"></script>
-
-    <link rel="stylesheet"
-          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet"
-          href="~/css/site.css"
-          asp-append-version="true" />
-    <link rel="stylesheet"
-          href="~/CampusEvents.styles.css"
-          asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
+<body>
+    <header class="site-header">
+        <div class="site-shell site-header-inner">
+            <a class="site-brand" asp-controller="Home" asp-action="Index">CampusEvents</a>
 
-<body class="d-flex flex-column min-vh-100 m-0">
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand"
-                   asp-area=""
-                   asp-controller="Home"
-                   asp-action="Index">
-                    CampusEvents
-                </a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul class="site-nav-list">
+                    <li><a class="site-nav-link" asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li><a class="site-nav-link" asp-controller="Home" asp-action="Privacy">Privacy</a></li>
+                    <li><a class="site-nav-link" asp-controller="Events" asp-action="Index">Events</a></li>
 
-                <button class="navbar-toggler"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#main-navbar"
-                        aria-controls="main-navbar"
-                        aria-expanded="false"
-                        aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <div id="main-navbar"
-                     class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Home"
-                               asp-action="Index">
-                                Home
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li>
+                            <a class="site-nav-link" asp-controller="Participant" asp-action="Index">
+                                Participant Area
+                            </a>
+                        </li>
+                        <li>
+                            <a class="site-nav-link" asp-controller="Registrations" asp-action="Mine">
+                                My Registrations
                             </a>
                         </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Home"
-                               asp-action="Privacy">
-                                Privacy
-                            </a>
-                        </li>
+                        @if (User.IsInRole(RoleNames.Organizer))
+                        {
+                            <li>
+                                <a class="site-nav-link" asp-controller="Events" asp-action="Manage">
+                                    Manage My Events
+                                </a>
+                            </li>
+                        }
 
-                        <li class="nav-item">
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Events"
-                               asp-action="Index">
-                                Events
-                            </a>
+                        @if (User.IsInRole(RoleNames.Administrator))
+                        {
+                            <li>
+                                <a class="site-nav-link" asp-controller="Administration" asp-action="Index">
+                                    Administration
+                                </a>
+                            </li>
+                        }
+
+                        <li>
+                            <form asp-controller="Account" asp-action="Logout"
+                                  method="post" asp-antiforgery="true">
+                                <button type="submit" class="site-nav-link">Logout</button>
+                            </form>
                         </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
+                    }
+                    else
+                    {
+                        <li><a class="site-nav-link" asp-controller="Account" asp-action="Register">Register</a></li>
+                        <li><a class="site-nav-link" asp-controller="Account" asp-action="Login">Login</a></li>
+                    }
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <div class="container flex-grow-1">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
+    <main class="site-shell page-content">
+        @RenderBody()
+    </main>
 
-    <footer class="border-top footer text-muted position-static mt-auto py-3 text-wrap lh-base">
-        <div class="container">
-            &copy; 2026 - CampusEvents -
-            <a asp-area=""
-               asp-controller="Home"
-               asp-action="Privacy">
-                Privacy
-            </a>
+    <footer class="site-footer">
+        <div class="site-shell">
+            &copy; @DateTime.Now.Year - CampusEvents -
+            <a asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
-
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>

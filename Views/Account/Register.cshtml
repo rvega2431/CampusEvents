@@ -1,0 +1,63 @@
+@model CampusEvents.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<h1>Create an account</h1>
+
+<form asp-controller="Account"
+      asp-action="Register"
+      method="post"
+      class="account-form">
+
+    <div asp-validation-summary="ModelOnly"
+         class="validation-summary"
+         role="alert"></div>
+
+    <div class="form-field">
+        <label asp-for="DisplayName">Display name</label>
+        <input asp-for="DisplayName"
+               class="field-control"
+               autocomplete="name" />
+        <span asp-validation-for="DisplayName"
+              class="validation-message"></span>
+    </div>
+
+    <div class="form-field">
+        <label asp-for="Email"></label>
+        <input asp-for="Email"
+               class="field-control"
+               autocomplete="email" />
+        <span asp-validation-for="Email"
+              class="validation-message"></span>
+    </div>
+
+    <div class="form-field">
+        <label asp-for="Password"></label>
+        <input asp-for="Password"
+               class="field-control"
+               autocomplete="new-password" />
+        <span asp-validation-for="Password"
+              class="validation-message"></span>
+    </div>
+
+    <div class="form-field">
+        <label asp-for="ConfirmPassword">Confirm password</label>
+        <input asp-for="ConfirmPassword"
+               class="field-control"
+               autocomplete="new-password" />
+        <span asp-validation-for="ConfirmPassword"
+              class="validation-message"></span>
+    </div>
+
+    <button type="submit" class="button-primary">
+        Register
+    </button>
+</form>
+
+<p>
+    <a asp-controller="Events" asp-action="Index">
+        Back to events
+    </a>
+</p>

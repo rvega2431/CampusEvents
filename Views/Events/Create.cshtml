@@ -1,0 +1,58 @@
+@model CampusEvents.ViewModels.EventInputModel
+
+@{
+    ViewData["Title"] = "Create Event";
+}
+
+<h1>Create Event</h1>
+
+<form asp-controller="Events" asp-action="Create" method="post" asp-antiforgery="true">
+    <div asp-validation-summary="ModelOnly" role="alert"></div>
+
+    <p>
+        <label asp-for="Title"></label>
+        <input asp-for="Title" />
+        <span asp-validation-for="Title"></span>
+    </p>
+
+    <p>
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" rows="4"></textarea>
+        <span asp-validation-for="Description"></span>
+    </p>
+
+    <p>
+        <label asp-for="Location"></label>
+        <input asp-for="Location" />
+        <span asp-validation-for="Location"></span>
+    </p>
+
+    <p>
+        <label asp-for="CategoryId"></label>
+        <select asp-for="CategoryId" asp-items="Model.CategoryOptions">
+            <option value="">Select a category</option>
+        </select>
+        <span asp-validation-for="CategoryId"></span>
+    </p>
+
+    <p>
+        <label asp-for="StartDateTime"></label>
+        <input asp-for="StartDateTime" type="datetime-local" />
+        <span asp-validation-for="StartDateTime"></span>
+    </p>
+
+    <p>
+        <label asp-for="EndDateTime"></label>
+        <input asp-for="EndDateTime" type="datetime-local" />
+        <span asp-validation-for="EndDateTime"></span>
+    </p>
+
+    <p>
+        <label asp-for="Capacity"></label>
+        <input asp-for="Capacity" min="1" />
+        <span asp-validation-for="Capacity"></span>
+    </p>
+
+    <button type="submit">Save Draft</button>
+    <a asp-controller="Events" asp-action="Manage">Back to My Events</a>
+</form>

@@ -1,20 +1,19 @@
 using CampusEvents.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace CampusEvents.Data;
 
-public class ApplicationDbContext : DbContext
+public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 {
     public ApplicationDbContext(
         DbContextOptions<ApplicationDbContext> options) : base(options)
     {
     }
 
-    public DbSet<ApplicationUser> Users => Set<ApplicationUser>();
-
     public DbSet<Category> Categories => Set<Category>();
-
     public DbSet<Event> Events => Set<Event>();
+    public DbSet<Registration> Registrations => Set<Registration>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -22,43 +21,28 @@ public class ApplicationDbContext : DbContext
 
         modelBuilder.Entity<ApplicationUser>(entity =>
         {
-            entity.ToTable("AspNetUsers");
-
-            entity.HasKey(user => user.Id);
-
-            entity.Property(user => user.Id)
-                .HasMaxLength(450)
-                .ValueGeneratedNever();
-
-            entity.Property(user => user.DisplayName)
-                .IsRequired();
+            entity.Property(user => user.DisplayName).IsRequired();
         });
 
         modelBuilder.Entity<Category>(entity =>
         {
-            entity.Property(category => category.Name)
-                .IsRequired();
+            entity.Property(category => category.Name).IsRequired();
         });
 
         modelBuilder.Entity<Event>(entity =>
         {
-            entity.Property(eventItem => eventItem.Title)
-                .IsRequired();
+            entity.Property(item => item.Title).IsRequired();
+            entity.Property(item => item.Description).IsRequired();
+            entity.Property(item => item.Location).IsRequired();
 
-            entity.Property(eventItem => eventItem.Description)
-                .IsRequired();
-
-            entity.Property(eventItem => eventItem.Location)
-                .IsRequired();
-
-            entity.HasOne(eventItem => eventItem.Category)
+            entity.HasOne(item => item.Category)
                 .WithMany(category => category.Events)
-                .HasForeignKey(eventItem => eventItem.CategoryId)
+                .HasForeignKey(item => item.CategoryId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            entity.HasOne(eventItem => eventItem.Organizer)
+            entity.HasOne(item => item.Organizer)
                 .WithMany(user => user.OrganizedEvents)
-                .HasForeignKey(eventItem => eventItem.OrganizerId)
+                .HasForeignKey(item => item.OrganizerId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             entity.ToTable("Events", table =>
@@ -71,6 +55,22 @@ public class ApplicationDbContext : DbContext
                     "CK_Events_CapacityPositive",
                     "[Capacity] > 0");
             });
+        });
+
+        modelBuilder.Entity<Registration>(entity =>
+        {
+            entity.HasOne(item => item.User)
+                .WithMany()
+                .HasForeignKey(item => item.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(item => item.Event)
+                .WithMany()
+                .HasForeignKey(item => item.EventId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasIndex(item => item.EventId);
+            entity.HasIndex(item => new { item.UserId, item.EventId }).IsUnique();
         });
     }
 }

@@ -1,0 +1,45 @@
+@model IReadOnlyList<CampusEvents.Models.Registration>
+
+@{
+    ViewData["Title"] = "My Registrations";
+    var now = DateTime.Now;
+}
+
+<h1>My Registrations</h1>
+
+@if (TempData["StatusMessage"] is string status)
+{
+    <p role="status">@status</p>
+}
+
+@if (TempData["ErrorMessage"] is string error)
+{
+    <p role="alert">@error</p>
+}
+
+@if (Model.Count == 0)
+{
+    <p>You have no registrations yet.</p>
+}
+else
+{
+    <ul>
+        @foreach (var item in Model)
+        {
+            <li>
+                <strong>@item.Event.Title</strong>
+                <span>@item.Event.StartDateTime.ToString("g")</span>
+
+                @if (item.Event.StartDateTime > now)
+                {
+                    <form asp-controller="Registrations" asp-action="Cancel"
+                          asp-route-id="@item.Id" method="post" asp-antiforgery="true">
+                        <button type="submit">Cancel Registration</button>
+                    </form>
+                }
+            </li>
+        }
+    </ul>
+}
+
+<a asp-controller="Events" asp-action="Index">Back to Events</a>

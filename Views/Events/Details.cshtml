@@ -1,4 +1,5 @@
-@model CampusEvents.Models.Event
+@using CampusEvents.Models
+@model Event
 
 @{
     ViewData["Title"] = Model.Title;
@@ -6,9 +7,14 @@
 
 <h1>@Model.Title</h1>
 
+@if (Model.Status == EventStatus.Cancelled)
+{
+    <p role="status">This event has been cancelled.</p>
+}
+
 <p>@Model.Description</p>
 
-<dl>
+<dl class="event-meta">
     <dt>Category</dt>
     <dd>@Model.Category.Name</dd>
 
@@ -16,18 +22,10 @@
     <dd>@Model.Location</dd>
 
     <dt>Starts</dt>
-    <dd>
-        <time datetime="@Model.StartDateTime.ToString("s")">
-            @Model.StartDateTime.ToString("f")
-        </time>
-    </dd>
+    <dd>@Model.StartDateTime.ToString("f")</dd>
 
     <dt>Ends</dt>
-    <dd>
-        <time datetime="@Model.EndDateTime.ToString("s")">
-            @Model.EndDateTime.ToString("f")
-        </time>
-    </dd>
+    <dd>@Model.EndDateTime.ToString("f")</dd>
 
     <dt>Capacity</dt>
     <dd>@Model.Capacity</dd>
@@ -36,6 +34,6 @@
     <dd>@Model.Organizer.DisplayName</dd>
 </dl>
 
-<a asp-controller="Events" asp-action="Index">
-    Back to events
-</a>
+@await Component.InvokeAsync("RegistrationPanel", new { eventItem = Model })
+
+<p><a asp-controller="Events" asp-action="Index">Back to Events</a></p>
