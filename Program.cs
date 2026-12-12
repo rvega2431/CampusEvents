@@ -50,6 +50,29 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
+if (args.Contains("--seed-demo", StringComparer.Ordinal))
+{
+    foreach (var role in new[] { "Organizer", "Administrator" })
+    {
+        foreach (var field in new[] { "Email", "Password" })
+        {
+            var key = $"SeedAccounts:{role}:{field}";
+            if (string.IsNullOrWhiteSpace(app.Configuration[key]))
+            {
+                throw new InvalidOperationException($"Missing demo configuration: {key}");
+            }
+        }
+    }
+
+    await using var demoScope = app.Services.CreateAsyncScope();
+    var demoContext = demoScope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    await DbInitializer.SeedAsync(demoContext);
+    await IdentitySeedData.SeedAsync(demoScope.ServiceProvider, app.Configuration);
+
+    Console.WriteLine("Demo data and accounts initialized.");
+    return;
+}
+
 if (app.Environment.IsDevelopment())
 {
     using var scope = app.Services.CreateScope();
