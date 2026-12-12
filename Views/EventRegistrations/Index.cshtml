@@ -1,0 +1,39 @@
+﻿@model CampusEvents.Controllers.EventRegistrationsController.RosterModel
+
+@{
+    ViewData["Title"] = "Event Registrations";
+}
+
+<h1>Event Registrations</h1>
+<h2>@Model.EventTitle</h2>
+
+<p>Capacity: @Model.Capacity</p>
+<p>Current registrations: @Model.Participants.Count</p>
+<p>Places available: @(Math.Max(0, Model.Capacity - Model.Participants.Count))</p>
+
+@if (Model.Participants.Count == 0)
+{
+    <p>No participants are registered yet.</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Participant</th>
+                <th scope="col">Registered at</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var participant in Model.Participants)
+            {
+                <tr>
+                    <td>@participant.DisplayName</td>
+                    <td>@participant.RegisteredAt.ToString("g")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<p><a asp-controller="Events" asp-action="Manage">Back to My Events</a></p>

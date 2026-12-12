@@ -103,4 +103,13 @@ public class AccountController : Controller
         await _signInManager.SignOutAsync();
         return RedirectToAction("Index", "Events");
     }
+
+    [HttpGet]
+    [Authorize]
+    public IActionResult AccessDenied()
+    {
+        Response.StatusCode = 403;
+        return View();
+    }
+
 }
