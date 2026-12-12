@@ -12,3 +12,8 @@
 | UC-008 — Administrator event oversight | AdminEventsController.Index and Cancel | Verify cross-owner listing, paging, and cancellation of an eligible test event. | Pending verification |
 | AC-010 — Automated verification | tests/CampusEvents.Tests.csproj and CI workflow | Local dotnet test reported 4 passed, 0 failed, 0 skipped. These tests cover event input validation. Integration evidence pending. | Partially verified |
 | AC-012 — Deployed application | CD workflow and deployment URL | Record deployed revision, URL, migration state, and live verification results. | Pending |
+### AC-010 — Local test run
+
+Command: `dotnet test CampusEvents.slnx`
+
+Result: 10 passed, 0 failed, 0 skipped. This run covers four event-input validation cases and six HTTP access cases: five protected routes redirect anonymous users to login, and the login page is publicly accessible.
