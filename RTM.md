@@ -19,3 +19,5 @@ Command: `dotnet test CampusEvents.slnx`
 Result: 10 passed, 0 failed, 0 skipped. This run covers four event-input validation cases and six HTTP access cases: five protected routes redirect anonymous users to login, and the login page is publicly accessible.
 
 GitHub Actions evidence (commit fe9b89c): https://github.com/rvega2431/CampusEvents/actions/runs/48903279922
+
+[Azure App Service F1 quota error](docs/evidence/azure-f1-quota.jpg)
